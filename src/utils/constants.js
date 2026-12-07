@@ -90,14 +90,13 @@ export function formatMoney(amount, currencyCode = "INR", { showSign = false } =
     maximumFractionDigits: 2,
   });
   const formatted = formatter.format(Math.abs(num));
-  if (num < 0) return `-${formatted}`;
   if (showSign && num > 0) return `+${formatted}`;
   return formatted;
 }
 
 export function formatMoneyCompact(amount, currencyCode = "INR") {
   const cfg = CURRENCIES[currencyCode] || CURRENCIES.INR;
-  const num = Number(amount) || 0;
+  const num = Math.abs(Number(amount) || 0);
   return new Intl.NumberFormat(cfg.locale, {
     style: "currency",
     currency: cfg.code,
@@ -108,7 +107,7 @@ export function formatMoneyCompact(amount, currencyCode = "INR") {
 
 export function splitMoneyParts(amount, currencyCode = "INR") {
   const cfg = CURRENCIES[currencyCode] || CURRENCIES.INR;
-  const num = Number(amount) || 0;
+  const num = Math.abs(Number(amount) || 0);
   const formatter = new Intl.NumberFormat(cfg.locale, {
     style: "currency",
     currency: cfg.code,

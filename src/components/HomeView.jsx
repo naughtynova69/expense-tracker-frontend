@@ -221,7 +221,7 @@ export default function HomeView({
             <div className="hero-delta-pill tabular-nums">
               {hasDelta && deltaNum !== 0
                 ? `${deltaNum > 0 ? "+" : ""}${formatMoneyCompact(
-                    deltaNum,
+                    Math.abs(deltaNum),
                     currency
                   )} vs last month`
                 : `${summary?.count ?? 0} transaction${(summary?.count ?? 0) === 1 ? "" : "s"} this month`}
@@ -429,8 +429,7 @@ export default function HomeView({
                   <span className="tx-group-total tabular-nums">
                     Total{" "}
                     <strong>
-                      {group.net >= 0 ? "+" : ""}
-                      {formatMoneyCompact(group.net, currency)}
+                      {formatMoneyCompact(group.expenseTotal || group.incomeTotal || Math.abs(group.net), currency)}
                     </strong>
                   </span>
                 </div>
@@ -469,7 +468,7 @@ export default function HomeView({
                               isIncome ? "amount-income" : "amount-expense"
                             }`}
                           >
-                            {isIncome ? "+" : "-"}
+                            {isIncome ? "+" : ""}
                             {formatMoney(item.amount, currency)}
                           </div>
 
