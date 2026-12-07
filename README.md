@@ -8,11 +8,12 @@ React + Vite frontend for the Full-Stack Expense Tracker, deployed independently
 - **Backend Repository:** https://github.com/naughtynova69/expense-tracker-backend
 
 ## Features
-- JWT Sign Up, Log In, and automatic session restore (`GET /api/auth/me`)
-- Add, Edit, and Delete expenses with instant validation and error feedback
-- Filter expenses by **Month**, **Category**, and keyword **Search**
-- Real-time **Monthly Total**, transaction average, and per-category breakdown bars
-- Environment-driven API URL via `VITE_API_URL`
+- **Responsive Fintech UI (Mobile & Desktop)**: Floating bottom navigation with elevated `+` FAB on mobile (`<= 860px`) and left navigation rail with balanced multi-column layouts on desktop (`> 860px`)
+- **Home**: Lavender balance hero card with interactive month picker, quick insights bell popover, `Your Money` Income & Expenses summary cards, clickable insight banner, and date-grouped transactions with type/category/search filters, Edit, and Delete
+- **Report**: `Expenses` / `Income` segmented toggle, pure SVG interactive **Donut** and **Bar** charts (zero external chart dependencies), and category breakdown cards with month-over-month (`vs last month`) deltas and progress bars
+- **Plan (Goals & Budgets)**: Savings goals with striped progress bars, schedule status banners, and quick `+ Add Funds` increments, plus monthly category budgets with live PostgreSQL spend and SVG circular `%` gauges
+- **Settings**: Account profile, persistent currency switcher (`INR ₹`, `USD $`, `EUR €`), live API & PostgreSQL health check (`/api/health`), RFC-4180 CSV export, and Log Out
+- **Auth & CI/CD**: JWT Sign Up, Log In, and automatic session restore (`GET /api/auth/me`), environment-driven `VITE_API_URL`, and GitHub Actions CI (`.github/workflows/ci.yml`) running `npm ci` + `npm run build` on push/PR
 
 ## Local Setup
 

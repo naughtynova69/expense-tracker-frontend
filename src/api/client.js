@@ -55,14 +55,17 @@ async function request(path, { method = "GET", body, auth = true } = {}) {
 }
 
 export const api = {
+  health: () => request("/api/health", { auth: false }),
+
   signup: (payload) => request("/api/auth/signup", { method: "POST", body: payload, auth: false }),
   login: (payload) => request("/api/auth/login", { method: "POST", body: payload, auth: false }),
   me: () => request("/api/auth/me"),
 
-  listExpenses: ({ category, month, search } = {}) => {
+  listExpenses: ({ category, month, type, search } = {}) => {
     const params = new URLSearchParams();
     if (category) params.set("category", category);
     if (month) params.set("month", month);
+    if (type) params.set("type", type);
     if (search) params.set("search", search);
     const qs = params.toString();
     return request(`/api/expenses${qs ? `?${qs}` : ""}`);
@@ -76,4 +79,17 @@ export const api = {
   createExpense: (payload) => request("/api/expenses", { method: "POST", body: payload }),
   updateExpense: (id, payload) => request(`/api/expenses/${id}`, { method: "PUT", body: payload }),
   deleteExpense: (id) => request(`/api/expenses/${id}`, { method: "DELETE" }),
+
+  listGoals: () => request("/api/goals"),
+  createGoal: (payload) => request("/api/goals", { method: "POST", body: payload }),
+  updateGoal: (id, payload) => request(`/api/goals/${id}`, { method: "PUT", body: payload }),
+  deleteGoal: (id) => request(`/api/goals/${id}`, { method: "DELETE" }),
+
+  listBudgets: (month) => {
+    const qs = month ? `?month=${encodeURIComponent(month)}` : "";
+    return request(`/api/budgets${qs}`);
+  },
+  saveBudget: (payload) => request("/api/budgets", { method: "POST", body: payload }),
+  updateBudget: (id, payload) => request(`/api/budgets/${id}`, { method: "PUT", body: payload }),
+  deleteBudget: (id) => request(`/api/budgets/${id}`, { method: "DELETE" }),
 };
