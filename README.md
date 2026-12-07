@@ -3,8 +3,8 @@
 React + Vite frontend for the Full-Stack Expense Tracker, deployed independently from the Express + PostgreSQL backend API.
 
 ## Live Deployment
-- **Live Frontend URL:** `https://<your-vercel-app>.vercel.app` *(update after Vercel deploy)*
-- **Live Backend API URL:** `https://<your-render-service>.onrender.com` *(update after Render deploy)*
+- **Live Frontend URL:** https://expense-tracker-frontend-three-taupe.vercel.app
+- **Live Backend API URL:** https://expense-tracker-backend-6s18.onrender.com
 - **Backend Repository:** https://github.com/naughtynova69/expense-tracker-backend
 
 ## Features
