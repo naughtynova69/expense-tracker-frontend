@@ -290,7 +290,7 @@ export default function App() {
           <div className="brand-badge-purple">
             <Icon name="sparkles" size={20} />
           </div>
-          <span>Restoring your Ledgerly workspace...</span>
+          <span>Restoring your Expense Tracker workspace...</span>
         </div>
       </div>
     );
@@ -310,7 +310,7 @@ export default function App() {
               <Icon name="sparkles" size={19} />
             </div>
             <div>
-              <strong>Ledgerly</strong>
+              <strong>Expense Tracker</strong>
               <span>Personal Finance</span>
             </div>
           </div>

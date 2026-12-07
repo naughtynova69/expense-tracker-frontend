@@ -53,7 +53,7 @@ export default function AuthForm({ onAuthenticated }) {
           <div className="brand-badge-light">
             <Icon name="sparkles" size={20} />
           </div>
-          <span>Ledgerly</span>
+          <span>Expense Tracker</span>
         </div>
 
         <div className="auth-showcase-copy">
@@ -82,7 +82,7 @@ export default function AuthForm({ onAuthenticated }) {
               <Icon name="sparkles" size={18} />
             </div>
             <div>
-              <strong>Ledgerly</strong>
+              <strong>Expense Tracker</strong>
               <span>Personal Finance</span>
             </div>
           </div>

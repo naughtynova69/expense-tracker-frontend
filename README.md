@@ -1,4 +1,4 @@
-# Ledgerly — Expense Tracker Frontend
+# Expense Tracker — Frontend
 
 React + Vite frontend for the Full-Stack Expense Tracker, deployed independently from the Express + PostgreSQL backend API.
 

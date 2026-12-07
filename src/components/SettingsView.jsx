@@ -59,7 +59,7 @@ export default function SettingsView({
         onNotify?.("No transactions to export yet.");
         return;
       }
-      exportTransactionsCsv(rows, `ledgerly-transactions-${month || "all"}.csv`);
+      exportTransactionsCsv(rows, `expense-tracker-transactions-${month || "all"}.csv`);
       onNotify?.(`Exported ${rows.length} transaction${rows.length === 1 ? "" : "s"} to CSV.`);
     } catch (err) {
       onNotify?.(err.message || "Failed to export CSV.", "error");
@@ -89,7 +89,7 @@ export default function SettingsView({
         <section className="surface-card profile-card" aria-label="Account profile">
           <div className="profile-avatar-lg">{getInitials(user?.name)}</div>
           <div className="profile-meta">
-            <h2>{user?.name || "Ledgerly Member"}</h2>
+            <h2>{user?.name || "Expense Tracker Member"}</h2>
             <p>{user?.email || "Signed in via JWT"}</p>
             <span className="status-pill status-pill-purple">
               <Icon name="check" size={12} />

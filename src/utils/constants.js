@@ -27,7 +27,7 @@ export const CURRENCIES = {
   EUR: { code: "EUR", symbol: "€", locale: "de-DE", label: "Euro" },
 };
 
-export const CURRENCY_STORAGE_KEY = "ledgerly_currency";
+export const CURRENCY_STORAGE_KEY = "expense_tracker_currency";
 
 export function loadSavedCurrency() {
   const saved = localStorage.getItem(CURRENCY_STORAGE_KEY);
@@ -213,7 +213,7 @@ function escapeCsvCell(value) {
   return str;
 }
 
-export function exportTransactionsCsv(transactions, filename = "ledgerly-transactions.csv") {
+export function exportTransactionsCsv(transactions, filename = "expense-tracker-transactions.csv") {
   const headers = ["Date", "Type", "Title", "Category", "Amount", "Notes"];
   const rows = transactions.map((t) => [
     String(t.expense_date || "").slice(0, 10),
