@@ -1,36 +1,36 @@
 :root {
-  --canvas: #f5f6fa;
+  --canvas: #f2f4f9;
   --surface: #ffffff;
-  --surface-subtle: #f1f2f7;
-  --border: #eaedf5;
-  --border-strong: #dde2ee;
+  --surface-subtle: #ebeef6;
+  --border: #e2e6f2;
+  --border-strong: #d0d7e8;
 
-  --text-primary: #111827;
-  --text-secondary: #4b5563;
-  --text-muted: #6b7280;
+  --text-primary: #0b0f19;
+  --text-secondary: #374151;
+  --text-muted: #525d73;
 
-  --purple-700: #5b35f5;
-  --purple-600: #6d4aff;
-  --purple-500: #8b6bff;
-  --purple-400: #a78bfa;
-  --purple-300: #b79bff;
-  --purple-50: #f3efff;
+  --purple-700: #5528f5;
+  --purple-600: #6c3eff;
+  --purple-500: #8a5eff;
+  --purple-400: #a882ff;
+  --purple-300: #c0a3ff;
+  --purple-50: #f1ebff;
 
-  --coral-600: #e54832;
-  --coral-500: #ef5338;
-  --coral-50: #fff0ed;
+  --coral-600: #e63922;
+  --coral-500: #ff4f38;
+  --coral-50: #ffece8;
 
-  --emerald-600: #169c56;
-  --emerald-500: #22b568;
-  --emerald-50: #e8f9ef;
+  --emerald-600: #11964f;
+  --emerald-500: #18b863;
+  --emerald-50: #e3f9ec;
 
-  --blue-600: #1d7fe2;
-  --blue-50: #ebf5ff;
+  --blue-600: #1685f8;
+  --blue-50: #e5f2ff;
 
-  --hero-gradient: linear-gradient(145deg, #6d4aff 0%, #8b6bff 48%, #b79bff 100%);
-  --card-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
-  --card-shadow-hover: 0 10px 28px rgba(15, 23, 42, 0.08);
-  --purple-glow: 0 10px 26px rgba(109, 74, 255, 0.38);
+  --hero-gradient: linear-gradient(135deg, #6338ff 0%, #8657ff 46%, #b287ff 100%);
+  --card-shadow: 0 6px 22px rgba(15, 23, 42, 0.06);
+  --card-shadow-hover: 0 12px 30px rgba(15, 23, 42, 0.1);
+  --purple-glow: 0 12px 28px rgba(99, 56, 255, 0.44);
 
   --radius-card: 20px;
   --radius-pill: 999px;
@@ -65,6 +65,7 @@ textarea {
 
 button {
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 :focus-visible {
@@ -885,7 +886,7 @@ button {
   padding: 22px 22px 30px;
   background: var(--hero-gradient);
   color: #ffffff;
-  box-shadow: 0 18px 40px rgba(109, 74, 255, 0.28);
+  box-shadow: 0 20px 44px rgba(99, 56, 255, 0.34);
   overflow: visible;
 }
 
@@ -895,9 +896,9 @@ button {
   inset: 0;
   border-radius: inherit;
   background:
-    linear-gradient(125deg, rgba(255, 255, 255, 0.16) 0%, transparent 45%),
-    radial-gradient(circle at 82% 24%, rgba(255, 255, 255, 0.22), transparent 46%),
-    radial-gradient(circle at 18% 92%, rgba(74, 34, 224, 0.42), transparent 52%);
+    linear-gradient(122deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.04) 42%, transparent 60%),
+    radial-gradient(circle at 86% 18%, rgba(255, 255, 255, 0.32), transparent 44%),
+    radial-gradient(circle at 14% 94%, rgba(76, 29, 235, 0.5), transparent 54%);
   pointer-events: none;
 }
 
@@ -1153,13 +1154,13 @@ button {
   justify-content: space-between;
   gap: 12px;
   text-align: left;
-  border: 1px solid rgba(167, 139, 250, 0.25);
+  border: 1px solid rgba(168, 130, 255, 0.36);
   border-radius: 18px;
   padding: 14px 16px;
-  background: linear-gradient(110deg, #111017 0%, #1d1830 62%, #2c1f54 100%);
+  background: linear-gradient(110deg, #0b0a12 0%, #1a1333 58%, #2e1b66 100%);
   color: #ffffff;
-  box-shadow: 0 10px 24px rgba(17, 16, 23, 0.18);
-  transition: transform 0.15s ease;
+  box-shadow: 0 12px 28px rgba(15, 12, 34, 0.26);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .insight-banner:hover {
@@ -2580,9 +2581,14 @@ button {
   }
 
   .app-main-home .hero-card {
-    margin: 0 -16px 2px;
-    border-radius: 0 0 32px 32px;
-    padding: 18px 18px 28px;
+    margin: 0 -16px 4px;
+    border-radius: 0 0 34px 34px;
+    padding: max(18px, env(safe-area-inset-top)) 18px 30px;
+  }
+
+  .money-card:active,
+  .insight-banner:active {
+    transform: scale(0.985);
   }
 
   .mobile-back-btn {
@@ -2622,16 +2628,16 @@ button {
     left: 0;
     right: 0;
     bottom: 0;
-    height: 74px;
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(14px);
+    height: calc(74px + env(safe-area-inset-bottom));
+    padding: 0 6px env(safe-area-inset-bottom);
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(16px);
     border-top: 1px solid var(--border);
     border-radius: 26px 26px 0 0;
-    box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.1);
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     align-items: center;
-    padding: 0 6px;
     z-index: 50;
   }
 
@@ -2643,14 +2649,20 @@ button {
     align-items: center;
     justify-content: center;
     gap: 4px;
+    min-height: 48px;
     font-size: 11px;
     font-weight: 700;
-    color: #9ca3af;
+    color: #7c8599;
     padding: 6px 2px;
+    transition: color 0.14s ease, transform 0.12s ease;
+  }
+
+  .mobile-nav-item:active {
+    transform: scale(0.94);
   }
 
   .mobile-nav-item.active {
-    color: var(--text-primary);
+    color: var(--purple-600);
   }
 
   .mobile-fab-slot {
@@ -2660,17 +2672,17 @@ button {
   }
 
   .mobile-fab-btn {
-    width: 56px;
-    height: 56px;
-    margin-top: -26px;
+    width: 58px;
+    height: 58px;
+    margin-top: -28px;
     border-radius: 50%;
     border: 4px solid var(--canvas);
     background: var(--hero-gradient);
     color: #ffffff;
     display: grid;
     place-items: center;
-    box-shadow: 0 10px 26px rgba(109, 74, 255, 0.48);
-    transition: transform 0.14s ease;
+    box-shadow: 0 12px 30px rgba(99, 56, 255, 0.54);
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
   }
 
   .mobile-fab-btn:active {
